@@ -30,14 +30,14 @@ public:
     bool DrawCustomImGui() override;
 #endif
 
+    /// HappyObjectを生成する
+    void Spawn();
+
     /// 生成済みのHappyObjectをすべて破壊する
     void DestroyAll();
 
 private:
     using SnapId = int;
-
-    /// HappyObjectを生成する
-    void Spawn();
 
     /// 設定されたモデルからランダムに選択してメッシュコンポーネントに設定する
     void SetRandomModel(Tako::MeshComponent* component);

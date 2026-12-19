@@ -45,7 +45,7 @@
           0.5,
           0.5
         ],
-        "font": "EngineResources/Fonts/Corporate-Logo-Bold-ver3.otf",
+        "font": "Corporate-Logo-Bold-ver3.sdffont",
         "lineSpacing": 1.0,
         "outlineColor": [
           0.0,
@@ -53,7 +53,7 @@
           0.0,
           1.0
         ],
-        "outlineWidth": 2.0,
+        "outlineWidth": 5.399999618530273,
         "size": 48.0,
         "string": "スペースを押して開始",
         "wrap": true
