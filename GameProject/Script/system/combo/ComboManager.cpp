@@ -2,6 +2,9 @@
 #include <Actor.h>
 
 #include <event/TimeLimitEvent.h>
+#include <event/KamisamaEvent.h>
+#include <director/HappyObjectDirector.h>
+#include <utility/GameLog.h>
 
 
 void ComboManager::BeginPlay()
@@ -10,7 +13,9 @@ void ComboManager::BeginPlay()
     ssScoreAction_ = pListener->Subscribe<Event::ScoreAction>([this](const Event::ScoreAction& e)
     {
         if (e.action == PointAction::SatisfiedGod)
+        {
             AddCombo();
+        }
     });
 
     ssAngry_ = pListener->Subscribe<Event::KamisamaAngry>([this](const Event::KamisamaAngry& e)
@@ -25,8 +30,40 @@ void ComboManager::EndPlay()
     ssAngry_.reset();
 }
 
-void ComboManager::ApplyToView()
+void ComboManager::RequestSpawnHappyObject()
 {
+    auto view = GetHappyObjectDirector();
+    if (!view) return;
+
+    // コンボ数に応じて HappyObject を生成する
+    view->Spawn();
+}
+
+void ComboManager::RequestDespawnHappyObjectAll()
+{
+    auto view = GetHappyObjectDirector();
+    if (!view) return;
+
+    view->DestroyAll();
+}
+
+HappyObjectDirector* ComboManager::GetHappyObjectDirector()
+{
+    auto actor = GetOwner()->Resolve(viewActor_);
+    if (!actor)
+    {
+        GameLog::Error(*this, "viewActor_ が解決できませんでした");
+        return nullptr;
+    }
+
+    auto view = actor->GetScript<HappyObjectDirector>();
+    if (!view)
+    {
+        GameLog::Error(*this, "viewActor_ に HappyObjectDirector が見つかりませんでした");
+        return nullptr;
+    }
+
+    return view;
 }
 
 void  ComboManager::AddCombo(uint32_t val)
@@ -34,7 +71,7 @@ void  ComboManager::AddCombo(uint32_t val)
     combo_ += val;
     timeBonusCombo_ += val;
     Sound::Play(GetOwner(), "SE_ComboAdd");
-    ApplyToView();
+    RequestSpawnHappyObject();
 }
 
 void ComboManager::ResetCombo()
@@ -43,7 +80,8 @@ void ComboManager::ResetCombo()
         Sound::Play(GetOwner(), "SE_ComboBreak");
 
     combo_ = 0;
-    ApplyToView();
+    timeBonusCombo_ = 0;
+    RequestDespawnHappyObjectAll();
 }
 
 void ComboManager::Tick(float deltaTime)

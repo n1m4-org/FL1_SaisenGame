@@ -21,6 +21,7 @@
         false
       ],
       "locked": true,
+      "maskId": 0,
       "name": "Time",
       "pivot": [
         0.5,
@@ -44,15 +45,15 @@
           0.5,
           0.5
         ],
-        "font": "EngineResources/Fonts/Corporate-Logo-Bold-ver3.otf",
+        "font": "Corporate-Logo-Bold-ver3.sdffont",
         "lineSpacing": 1.0,
         "outlineColor": [
-          1.0,
-          0.0,
-          0.0,
+          0.3774319291114807,
+          0.2786295413970947,
+          0.11014550924301147,
           1.0
         ],
-        "outlineWidth": 0.0,
+        "outlineWidth": 7.199999809265137,
         "size": 64.0,
         "string": "1:16",
         "wrap": true

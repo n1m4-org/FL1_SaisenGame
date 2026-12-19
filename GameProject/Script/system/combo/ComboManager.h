@@ -8,7 +8,8 @@
 
 #include <Source/system/EventListener.h>
 #include <Source/event/ScoreEvent.h>
-#include <Source/event/KamisamaEvent.h>
+
+class HappyObjectDirector;
 
 TCLASS()
 class ComboManager : public Tako::Script
@@ -29,7 +30,10 @@ public:
 
 
 private:
-    void ApplyToView();
+    // HappyObjectDirector に HappyObject の生成を依頼する
+    void RequestSpawnHappyObject();
+    void RequestDespawnHappyObjectAll();
+    HappyObjectDirector* GetHappyObjectDirector();
 
     Combo combo_ = 0;
     Combo timeBonusCombo_ = 0;
