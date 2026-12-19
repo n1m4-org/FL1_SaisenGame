@@ -136,6 +136,7 @@ bool HappyObjectDirector::DrawCustomImGui()
 
     return true;
 }
+#endif // TAKO_EDITOR
 
 void HappyObjectDirector::DestroyAll()
 {
@@ -162,9 +163,6 @@ void HappyObjectDirector::DestroyAll()
 
     happyObjects_.clear();
 }
-
-#endif // TAKO_EDITOR
-
 
 void HappyObjectDirector::Spawn()
 {
