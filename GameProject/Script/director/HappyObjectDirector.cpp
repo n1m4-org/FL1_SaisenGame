@@ -18,6 +18,7 @@
 #include <algorithm>
 #include <cmath>
 #include <Script/presentation/Despawner.h>
+#include <Script/presentation/Shaker.h>
 
 
 using namespace Tako;
@@ -150,9 +151,18 @@ void HappyObjectDirector::DestroyAll()
 
     for (auto* pActor : happyObjects_)
     {
-        if (auto d = pActor->GetScript<Despawner>())
+        Shaker* shaker = pActor->GetScript<Shaker>();
+        Despawner* despawner = pActor->GetScript<Despawner>();
+
+        if (shaker && despawner)
         {
-            d->Despawn(delay);
+            shaker->SetDuration(delay + GetDestroyAnimationDuration(despawner->GetClipName()));
+            shaker->Shake();
+        }
+
+        if (despawner)
+        {
+            despawner->Despawn(delay);
             delay += despawnInterval_;
         }
         else
@@ -162,11 +172,23 @@ void HappyObjectDirector::DestroyAll()
     }
 
     happyObjects_.clear();
+
+    /// スナップが有効な場合は、このタイミングで再生成する
+    if (snapWidth_ > 0.0f)
+    {
+        CreateSnappedTable();
+    }
 }
 
 void HappyObjectDirector::Spawn()
 {
-    auto pHappyObject = GetOwner()->GetScene()->Spawn("Pf_HappyObject");
+    auto pHappyObject = GetOwner()->GetScene()->Spawn(happyObjectPrefabPath_);
+    if (!pHappyObject)
+    {
+        GameLog::Error(*this, "ハッピーオブジェクトのプレファブが設定されていません");
+        return;
+    }
+
     happyObjects_.push_back(pHappyObject);
 
 
@@ -334,3 +356,10 @@ void HappyObjectDirector::ImGuiSnapTable()
     }
 }
 #endif // TAKO_EDITOR
+
+float HappyObjectDirector::GetDestroyAnimationDuration(std::string name) const
+{
+    auto clip = AnimationClip::Find(name);
+    if (!clip) return 0.0f;
+    return clip->GetDuration();
+}

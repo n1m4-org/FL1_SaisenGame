@@ -15,40 +15,46 @@ struct UILayoutData
     GENERATED_STRUCT_BODY()
 
     TPROPERTY(Edit, Tooltip = "親矩形内の基準 (0..1)。Min と Max が異なる軸は親に合わせて伸縮する")
-    std::optional<Tako::Vector2>   anchorMin    = std::nullopt;       ///< 親矩形内の基準 (0..1)。Min と Max が異なる軸は親に合わせて伸縮する
+    std::optional<Tako::Vector2>    anchorMin       = std::nullopt;         ///< 親矩形内の基準 (0..1)。Min と Max が異なる軸は親に合わせて伸縮する
 
     TPROPERTY(Edit, Tooltip = "親矩形内の基準 (0..1)。Min と Max が異なる軸は親に合わせて伸縮する")
-    std::optional<Tako::Vector2>   anchorMax    = std::nullopt;
+    std::optional<Tako::Vector2>    anchorMax       = std::nullopt;
 
     TPROPERTY(Edit, Tooltip = "自身の基準点 (0..1)。回転の中心も兼ねる")
-    std::optional<Tako::Vector2>   pivot        = std::nullopt;       ///< 自身の基準点 (0..1)。回転の中心も兼ねる
+    std::optional<Tako::Vector2>    pivot           = std::nullopt;         ///< 自身の基準点 (0..1)。回転の中心も兼ねる
 
     TPROPERTY(Edit, Tooltip = "アンカー基準点から pivot までのずれ（基準解像度 px）")
-    std::optional<Tako::Vector2>   position     = std::nullopt;       ///< アンカー基準点から pivot までのずれ（基準解像度 px）
+    std::optional<Tako::Vector2>    position        = std::nullopt;         ///< アンカー基準点から pivot までのずれ（基準解像度 px）
 
     TPROPERTY(Edit, Tooltip = "伸縮しない軸はサイズ、伸縮する軸はアンカー幅との差分（基準解像度 px）")
-    std::optional<Tako::Vector2>   size         = std::nullopt;       ///< 伸縮しない軸はサイズ、伸縮する軸はアンカー幅との差分（基準解像度 px）
+    std::optional<Tako::Vector2>    size            = std::nullopt;         ///< 伸縮しない軸はサイズ、伸縮する軸はアンカー幅との差分（基準解像度 px）
 
     TPROPERTY(Edit, Tooltip = "回転角度（度数法）")
-    std::optional<float>           rotation     = std::nullopt;     ///< 度数法。子には継承しない
+    std::optional<float>            rotation        = std::nullopt;         ///< 度数法。子には継承しない
 
     TPROPERTY(Edit, Tooltip = "描画色。子には継承しない")
-    std::optional<Tako::Color>     color        = std::nullopt;
+        std::optional<Tako::Color>  color           = std::nullopt;         /// 描画色。子には継承しない
+
+    TPROPERTY(Edit, Tooltip = "アウトラインの幅（px）。子には継承しない")
+    std::optional<float>            outlineWidth_   = std::nullopt;         /// < アウトラインの幅（px）。子には継承しない
+
+    TPROPERTY(Edit, Tooltip = "アウトラインの色。子には継承しない")
+    std::optional<Tako::Color>      outlineColor_   = std::nullopt;         /// < アウトラインの色。子には継承しない
 
     TPROPERTY(Edit, Tooltip = "テクスチャ上の切り出し位置（px）")
-    std::optional<Tako::Vector2>   uvLeftTop    = std::nullopt;       ///< テクスチャ上の切り出し位置（px）
+    std::optional<Tako::Vector2>    uvLeftTop       = std::nullopt;         ///< テクスチャ上の切り出し位置（px）
 
     TPROPERTY(Edit, Tooltip = "テクスチャ上の切り出しサイズ（px）")
-    std::optional<Tako::Vector2>   uvSize       = std::nullopt;       ///< テクスチャ上の切り出しサイズ（px）
+    std::optional<Tako::Vector2>    uvSize          = std::nullopt;         ///< テクスチャ上の切り出しサイズ（px）
     
     TPROPERTY(Edit, Tooltip = "テクスチャ上の切り出し位置（px）")
-    std::optional<bool>            flipX        = std::nullopt;
+    std::optional<bool>             flipX           = std::nullopt;
 
     TPROPERTY(Edit, Tooltip = "テクスチャ上の切り出し位置（px）")
-    std::optional<bool>            flipY        = std::nullopt;
+    std::optional<bool>             flipY           = std::nullopt;
 
     TPROPERTY(Edit, Tooltip = "false なら子も描画しない")
-    std::optional<bool>            visible      = std::nullopt;     ///< false なら子も描画しない
+    std::optional<bool>             visible         = std::nullopt;         ///< false なら子も描画しない
 };
 
 TCLASS(DisplayName = "Change UI Layout Property", Category = "Action")

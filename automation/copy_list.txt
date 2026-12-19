@@ -7,8 +7,9 @@
 #   - コピー先には末端の名前のみで配置されます(中間階層は落とされます)。
 #
 # 前提: 事前に Release|x64 をビルド済みであること
-#       (Generated/outputs/Release に 4304_Title.exe / dxcompiler.dll / dxil.dll と、
-#        resources / EngineResources の写しが生成されている)
+#       (Generated/outputs/Release に 4304_Title.exe / dxcompiler.dll / dxil.dll が、
+#        GameProject/EngineResources にエンジンのリソースが生成される)
+#       コピー先には、新しい空のフォルダを指定すること (既存のフォルダには上書きで混ざる)
 # 使い方: pwsh automation/Copy-FileList.ps1 <出力先フォルダ>
 
 # --- リポジトリルート ---
@@ -20,5 +21,9 @@
 .\Generated\outputs\Release\dxil.dll
 
 # --- リソース (exeと同じ階層に配置される必要がある) ---
-.\Generated\outputs\Release\resources
-.\Generated\outputs\Release\EngineResources
+# Generated/outputs/Release 側の写しには、削除・改名した古いファイルが残るため、ソース側から取る
+.\GameProject\resources
+.\GameProject\EngineResources
+
+# --- セーブデータの初期状態 (空のハイスコア) ---
+.\GameProject\Saves

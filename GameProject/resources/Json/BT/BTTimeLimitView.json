@@ -120,37 +120,37 @@
       "targetPinId": 20018
     },
     {
-      "id": 30018,
+      "id": 30017,
       "sourceNodeId": 10003,
       "sourcePinId": 20006,
       "targetNodeId": 10004,
       "targetPinId": 20007
     },
     {
-      "id": 30019,
+      "id": 30018,
       "sourceNodeId": 10003,
       "sourcePinId": 20006,
+      "targetNodeId": 10019,
+      "targetPinId": 20026
+    },
+    {
+      "id": 30019,
+      "sourceNodeId": 10019,
+      "sourcePinId": 20027,
       "targetNodeId": 10020,
-      "targetPinId": 20027
+      "targetPinId": 20028
     },
     {
       "id": 30020,
-      "sourceNodeId": 10020,
-      "sourcePinId": 20028,
+      "sourceNodeId": 10019,
+      "sourcePinId": 20027,
       "targetNodeId": 10021,
       "targetPinId": 20029
-    },
-    {
-      "id": 30021,
-      "sourceNodeId": 10020,
-      "sourcePinId": 20028,
-      "targetNodeId": 10022,
-      "targetPinId": 20030
     }
   ],
   "metadata": {
-    "created": "2026-12-11T07:22:44",
-    "modified": "2026-12-11T07:22:44",
+    "created": "2026-12-20T06:45:10",
+    "modified": "2026-12-20T06:45:10",
     "name": "Behavior Tree"
   },
   "nodes": [
@@ -244,6 +244,7 @@
             1.0,
             1.0
           ],
+          "outlineWidth": 7.199999809265137,
           "pivot": [
             0.5,
             0.5
@@ -284,6 +285,7 @@
             0.0,
             0.7215686440467834
           ],
+          "outlineWidth": 0.0,
           "pivot": [
             0.5,
             0.5
@@ -442,7 +444,7 @@
     },
     {
       "displayName": "Sequence",
-      "id": 10020,
+      "id": 10019,
       "parameters": null,
       "position": {
         "x": 692.0,
@@ -452,7 +454,7 @@
     },
     {
       "displayName": "Animation Player",
-      "id": 10021,
+      "id": 10020,
       "parameters": {
         "clipName": "AnimTimeLimitIncrease",
         "operation": "Play",
@@ -469,7 +471,7 @@
     },
     {
       "displayName": "FlagPulse",
-      "id": 10022,
+      "id": 10021,
       "parameters": {
         "enableOverwrite": true,
         "flagName": "IsClaimedTimeBonus"
