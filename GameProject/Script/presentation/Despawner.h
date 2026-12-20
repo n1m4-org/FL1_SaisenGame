@@ -12,6 +12,8 @@ public:
     void Despawn(float delay = 0.0f);
     bool IsDespawning() const { return isDespawning_; }
 
+    std::string GetClipName() const { return clipName_; }
+
 private:
     void StartDespawn();
     TPROPERTY(Edit, Asset = "AnimationClip", Tooltip = "破壊時に再生するアニメーション名（空欄なら再生しない）")

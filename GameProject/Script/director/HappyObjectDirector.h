@@ -54,6 +54,9 @@ private:
     /// デバッグ用のスナップテーブル表示用のウィジェット
     void ImGuiSnapTable();
 
+    /// 破壊時のアニメーションの長さを取得する
+    float GetDestroyAnimationDuration(std::string name) const;
+
 
     TPROPERTY(Edit, Tooltip = "生成範囲 X軸")
     Tako::Vector2 spawnRangeX_ = {};
@@ -84,6 +87,9 @@ private:
 
     TPROPERTY(Edit, Tooltip = "まとめて消すときのデスポーン間隔")
     float despawnInterval_ = 0.0f;
+
+    TPROPERTY(Edit, Asset = "Prefab", Tooltip = "ハッピーオブジェクトをセットしてください")
+    std::string happyObjectPrefabPath_ = "";
 
     // 生成済みのHappyObjectを管理する配列
     std::vector<Tako::Actor*> happyObjects_;

@@ -34,6 +34,19 @@
             "clipName": "AnimHappyObjectDestroy",
             "script": "Despawner"
           }
+        },
+        "Script_1": {
+          "type": "ScriptComponent",
+          "order": 2,
+          "properties": {
+            "amplitude": 0.2,
+            "attackTime": 0.0,
+            "axisScale": [1.0, 0.0, 1.0],
+            "decayTime": 0.0,
+            "duration": 0.5,
+            "frequency": 64.0,
+            "script": "Shaker"
+          }
         }
       }
     }

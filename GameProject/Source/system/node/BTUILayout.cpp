@@ -80,6 +80,16 @@ void BTUILayout::ApplyLayout()
         layout.SetColor(elementName_, layoutData_.color.value());
     }
 
+    if (layoutData_.outlineWidth_)
+    {
+        layout.SetTextOutlineWidth(elementName_, layoutData_.outlineWidth_.value());
+    }
+
+    if (layoutData_.outlineColor_)
+    {
+        layout.SetTextOutlineColor(elementName_, layoutData_.outlineColor_.value());
+    }
+
     if (layoutData_.uvLeftTop && layoutData_.uvSize)
     {
         layout.SetUV(elementName_, layoutData_.uvLeftTop.value(), layoutData_.uvSize.value());
