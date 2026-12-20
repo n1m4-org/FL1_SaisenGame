@@ -13,6 +13,9 @@
     <ClCompile Include="Script\presentation\Despawner.cpp">
       <Filter>Script\presentation</Filter>
     </ClCompile>
+    <ClCompile Include="Script\presentation\Shaker.cpp">
+      <Filter>Script\presentation</Filter>
+    </ClCompile>
     <ClCompile Include="Source\flow\GameFlow.cpp">
       <Filter>Source\flow</Filter>
     </ClCompile>
@@ -145,8 +148,6 @@
     <ClCompile Include="Source\utility\imgui\ImWidgetWrapper.cpp">
       <Filter>Source\utility\imgui</Filter>
     </ClCompile>
-    <ClCompile Include="$(IntDir)TakoReflection.gen.cpp" />
-    <ClCompile Include="Script\presentation\Shaker.cpp" />
   </ItemGroup>
   <ItemGroup>
     <Filter Include="Script">
@@ -242,6 +243,9 @@
       <Filter>Script\model</Filter>
     </ClInclude>
     <ClInclude Include="Script\presentation\Despawner.h">
+      <Filter>Script\presentation</Filter>
+    </ClInclude>
+    <ClInclude Include="Script\presentation\Shaker.h">
       <Filter>Script\presentation</Filter>
     </ClInclude>
     <ClInclude Include="Source\flow\GameFlow.h">
@@ -414,9 +418,6 @@
     </ClInclude>
     <ClInclude Include="Source\utility\imgui\ImWidgetWrapper.h">
       <Filter>Source\utility\imgui</Filter>
-    </ClInclude>
-    <ClInclude Include="Script\presentation\Shaker.h">
-      <Filter>Script\presentation</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>
